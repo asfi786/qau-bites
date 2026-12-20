@@ -32,7 +32,7 @@ const initialData = {
       id: 'usr-admin',
       name: 'QAU Platform Admin',
       email: 'qaubites.admin@gmail.com',
-      password: 'QAU_Bites_Admin_2026!',
+      password: 'Admin@123',
       role: 'admin',
       phone: '+923000000000',
       isApproved: true,

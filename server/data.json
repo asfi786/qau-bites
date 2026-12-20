@@ -4,11 +4,11 @@
       "id": "usr-admin",
       "name": "QAU Platform Admin",
       "email": "qaubites.admin@gmail.com",
-      "password": "QAU_Bites_Admin_2026!",
+      "password": "Admin@123",
       "role": "admin",
       "phone": "+923000000000",
       "isApproved": true,
-      "createdAt": "2026-09-02T10:45:56.265Z"
+      "createdAt": "2026-12-20T09:06:10.755Z"
     },
     {
       "id": "usr-student",
@@ -17,32 +17,10 @@
       "password": "password123",
       "role": "customer",
       "phone": "+923125551234",
-      "hostelName": "Quaid-i-Azam Hall (Hostel 1)",
-      "roomNumber": "B-204",
+      "hostelName": "Hostel 1",
+      "roomNumber": "",
       "isApproved": true,
-      "createdAt": "2026-09-02T10:45:56.268Z"
-    },
-    {
-      "id": "usr-hut1",
-      "name": "Master Tariq (New Cafe)",
-      "email": "newcafe@qau.edu.pk",
-      "password": "password123",
-      "role": "hut_owner",
-      "phone": "+923335123456",
-      "hutId": "hut-1",
-      "isApproved": true,
-      "createdAt": "2026-09-02T10:45:56.268Z"
-    },
-    {
-      "id": "usr-hut2",
-      "name": "Chaudhry Sabri (Sabri Hut)",
-      "email": "sabri@qau.edu.pk",
-      "password": "password123",
-      "role": "hut_owner",
-      "phone": "+923005987654",
-      "hutId": "hut-2",
-      "isApproved": true,
-      "createdAt": "2026-09-02T10:45:56.268Z"
+      "createdAt": "2026-12-20T09:06:10.755Z"
     },
     {
       "id": "usr-rider1",
@@ -59,7 +37,7 @@
         "lat": 33.7482,
         "lng": 73.137
       },
-      "createdAt": "2026-09-02T10:45:56.268Z"
+      "createdAt": "2026-12-20T09:06:10.755Z"
     },
     {
       "id": "usr-rider2-pending",
@@ -71,24 +49,44 @@
       "vehicleType": "On Foot",
       "cnic": "37405-9876543-1",
       "isApproved": false,
-      "createdAt": "2026-09-02T10:45:56.268Z"
-    },
-    {
-      "id": "usr-hut-pending",
-      "name": "Shahid Mehmood (Bio Hut)",
-      "email": "pendinghut@qau.edu.pk",
-      "password": "password123",
-      "role": "hut_owner",
-      "phone": "+923018887766",
-      "hutName": "Bio Cafe (Bio Sciences)",
-      "isApproved": false,
-      "createdAt": "2026-09-02T10:45:56.268Z"
+      "createdAt": "2026-12-20T09:06:10.755Z"
     }
   ],
   "huts": [
     {
+      "id": "hut-1",
+      "name": "New Cafe (Main Library)",
+      "description": "Famous for crispy Zinger Burgers, piping hot Chai, and freshly fried Samosas near QAU Central Library.",
+      "location": "Near Central Library & Student Financial Aid Office",
+      "coordinates": {
+        "lat": 33.7482,
+        "lng": 73.137,
+        "name": "New Cafe (Main Library)"
+      },
+      "hours": "08:00 AM - 11:00 PM",
+      "isOpen": true,
+      "rating": 4.8,
+      "coverImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+      "category": "Fast Food & Chai"
+    },
+    {
+      "id": "hut-2",
+      "name": "Sabri Hut (Social Sciences)",
+      "description": "Authentic QAU Doodh Patti, Special Chicken Roll Paratha, Anda Shami, and freshly made Biryani.",
+      "location": "Social Sciences Block / Spirit Ground",
+      "coordinates": {
+        "lat": 33.746,
+        "lng": 73.1405,
+        "name": "Sabri Hut (Social Sciences)"
+      },
+      "hours": "09:00 AM - 10:30 PM",
+      "isOpen": true,
+      "rating": 4.9,
+      "coverImage": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80",
+      "category": "Desi & Parathas"
+    },
+    {
       "id": "hut-3",
-      "ownerId": "usr-hut-pending",
       "name": "Bio Cafe (Bio Sciences)",
       "description": "Healthy juices, fresh sandwiches, fruit chats, and hot coffee for biological sciences students.",
       "location": "Department of Biological Sciences",
@@ -105,7 +103,6 @@
     },
     {
       "id": "hut-4",
-      "ownerId": null,
       "name": "Cheezious Express (Boys Hostels)",
       "description": "Loaded Cheese Fries, Pizza Slices, Spicy Loaded Burgers, and Wings for late night hostel hunger.",
       "location": "Boys Hostel Gate Complex",
@@ -121,51 +118,82 @@
       "category": "Fast Food & Pizza"
     },
     {
-      "id": "hut-1788347098688",
-      "name": "Karachi Biryani",
-      "description": "Delicious freshly prepared food for QAU students.",
-      "location": "Main Huts",
+      "id": "hut-5",
+      "name": "Central Tuck Shop",
+      "description": "Quick snacks, packaged biscuits, chilled sodas, water bottles, and instant noodles.",
+      "location": "Central Workshop / Bus Terminal Spot",
       "coordinates": {
-        "lat": 33.74639691676404,
-        "lng": 73.13807969199519
+        "lat": 33.747,
+        "lng": 73.142,
+        "name": "Central Tuck Shop"
       },
-      "hours": "08:00 AM - 10:00 PM",
+      "hours": "07:30 AM - 11:30 PM",
       "isOpen": true,
-      "rating": 5,
-      "coverImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-      "category": "Fast Food & Chai"
+      "rating": 4.5,
+      "coverImage": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80",
+      "category": "Snacks & Drinks"
     }
   ],
   "menuItems": [
     {
-      "id": "item-401",
-      "hutId": "hut-4",
-      "name": "Loaded Cheese Fries Supreme",
-      "description": "Golden fries smothered in warm cheddar cheese sauce, jalapenos, and grilled chicken",
-      "price": 380,
+      "id": "item-101",
+      "hutId": "hut-1",
+      "name": "QAU Special Zinger Burger",
+      "description": "Crispy fried chicken breast fillet, iceberg lettuce, mayo & secret green chutney",
+      "price": 320,
       "category": "Fast Food",
-      "isAvailable": true,
-      "image": "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "item-402",
-      "hutId": "hut-4",
-      "name": "Personal Chicken Tikka Pizza",
-      "description": "7-inch mini pizza topped with mozzarella, spiced chicken tikka, capsicum & red onions",
-      "price": 450,
-      "category": "Fast Food",
-      "isAvailable": true,
-      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "item-1788347135940",
-      "hutId": "hut-1788347098688",
-      "name": "Biryani",
-      "description": "",
-      "price": 250,
-      "category": "Desi",
       "isAvailable": true,
       "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "item-102",
+      "hutId": "hut-1",
+      "name": "Special Chicken Paratha Roll",
+      "description": "Crispy lachha paratha stuffed with grilled chicken tikka chunks and mint yogurt sauce",
+      "price": 240,
+      "category": "Desi",
+      "isAvailable": true,
+      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "item-103",
+      "hutId": "hut-1",
+      "name": "QAU Library Matka Doodh Patti",
+      "description": "Strong cardamom milk tea cooked slow in clay pot",
+      "price": 80,
+      "category": "Chai & Snacks",
+      "isAvailable": true,
+      "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "item-104",
+      "hutId": "hut-1",
+      "name": "Samosa Chaat (Double)",
+      "description": "Two potato samosas crushed with spicy chana curry, sweet tamarind chutney & fresh onions",
+      "price": 150,
+      "category": "Chai & Snacks",
+      "isAvailable": true,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "item-201",
+      "hutId": "hut-2",
+      "name": "Sabri Special Chicken Biryani",
+      "description": "Aromatic long-grain basmati rice cooked with tender chicken and authentic spices",
+      "price": 280,
+      "category": "Desi",
+      "isAvailable": true,
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "item-202",
+      "hutId": "hut-2",
+      "name": "Desi Ghee Anda Shami Burger",
+      "description": "Traditional lentil-beef shami kebab toasted in desi ghee with fried egg and onions",
+      "price": 190,
+      "category": "Desi",
+      "isAvailable": true,
+      "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80"
     }
   ],
   "hostels": [
@@ -188,71 +216,13 @@
   ],
   "orders": [
     {
-      "id": "ord-7729",
-      "customerId": "usr-student",
-      "customerName": "Ali Hassan",
-      "customerPhone": "+923001234567",
-      "hostelName": "Quaid-i-Azam Hall (Hostel 1)",
-      "roomNumber": "B-204",
-      "extraNotes": "",
-      "hutId": "hut-1",
-      "hutName": "New Cafe (Main Library)",
-      "riderId": "usr-rider1",
-      "riderName": "Usama Khan (QAU Rider)",
-      "riderPhone": "+923459998877",
-      "items": [
-        {
-          "id": "item-101",
-          "name": "QAU Special Zinger Burger",
-          "price": 320,
-          "quantity": 1
-        }
-      ],
-      "subtotal": 320,
-      "deliveryFee": 50,
-      "totalAmount": 370,
-      "paymentMethod": "Cash on Delivery",
-      "status": "Delivered",
-      "history": [
-        {
-          "status": "Placed",
-          "timestamp": "2026-09-02T10:48:38.746Z"
-        },
-        {
-          "status": "Accepted by Hut",
-          "timestamp": "2026-09-02T10:48:56.118Z"
-        },
-        {
-          "status": "Accepted by Rider",
-          "timestamp": "2026-09-02T10:52:17.732Z"
-        },
-        {
-          "status": "Picked Up",
-          "timestamp": "2026-09-02T10:52:24.328Z"
-        },
-        {
-          "status": "On the Way",
-          "timestamp": "2026-09-02T10:52:26.370Z"
-        },
-        {
-          "status": "Delivered",
-          "timestamp": "2026-09-02T11:25:02.299Z"
-        }
-      ],
-      "riderLocation": {
-        "lat": 33.745,
-        "lng": 73.14
-      },
-      "createdAt": "2026-09-02T10:48:38.746Z"
-    },
-    {
       "id": "ord-8801",
       "customerId": "usr-student",
       "customerName": "Ali Hassan",
       "customerPhone": "+923125551234",
-      "hostelName": "Quaid-i-Azam Hall (Hostel 1)",
-      "roomNumber": "B-204",
-      "extraNotes": "Less spicy please, and call when near Hostel 1 gate",
+      "hostelName": "Hostel 1",
+      "roomNumber": "",
+      "extraNotes": "Less spicy please, call before arriving",
       "hutId": "hut-1",
       "hutName": "New Cafe (Main Library)",
       "riderId": "usr-rider1",
@@ -276,176 +246,44 @@
       "deliveryFee": 50,
       "totalAmount": 850,
       "paymentMethod": "Cash on Delivery",
-      "status": "Delivered",
+      "status": "On the Way",
       "history": [
         {
           "status": "Placed",
-          "timestamp": "2026-09-02T10:20:56.268Z"
+          "timestamp": "2026-12-20T08:41:10.755Z"
         },
         {
           "status": "Accepted by Hut",
-          "timestamp": "2026-09-02T10:23:56.268Z"
+          "timestamp": "2026-12-20T08:44:10.755Z"
         },
         {
           "status": "Preparing",
-          "timestamp": "2026-09-02T10:25:56.268Z"
+          "timestamp": "2026-12-20T08:46:10.755Z"
         },
         {
           "status": "Ready for Pickup",
-          "timestamp": "2026-09-02T10:35:56.268Z"
+          "timestamp": "2026-12-20T08:56:10.755Z"
         },
         {
           "status": "Accepted by Rider",
-          "timestamp": "2026-09-02T10:37:56.268Z"
+          "timestamp": "2026-12-20T08:58:10.755Z"
         },
         {
           "status": "Picked Up",
-          "timestamp": "2026-09-02T10:40:56.268Z"
+          "timestamp": "2026-12-20T09:01:10.755Z"
         },
         {
           "status": "On the Way",
-          "timestamp": "2026-09-02T10:43:56.268Z"
-        },
-        {
-          "status": "Delivered",
-          "timestamp": "2026-09-02T10:49:06.195Z"
+          "timestamp": "2026-12-20T09:04:10.755Z"
         }
       ],
       "riderLocation": {
-        "lat": 33.7435,
-        "lng": 73.138
+        "lat": 33.745670000000004,
+        "lng": 73.13765000000001
       },
-      "createdAt": "2026-09-02T10:20:56.268Z"
+      "createdAt": "2026-12-20T08:41:10.755Z"
     }
   ],
-  "chats": [
-    {
-      "id": "chat-1",
-      "orderId": "ord-8801",
-      "senderId": "usr-student",
-      "senderName": "Ali Hassan",
-      "senderRole": "customer",
-      "message": "Assalam-o-Alaikum! Please make sure the Zinger is fresh & hot.",
-      "timestamp": "2026-09-02T10:30:56.268Z"
-    },
-    {
-      "id": "chat-2",
-      "orderId": "ord-8801",
-      "senderId": "usr-hut1",
-      "senderName": "New Cafe",
-      "senderRole": "hut_owner",
-      "message": "Walaikum Assalam! Absolutely, it is currently frying right now.",
-      "timestamp": "2026-09-02T10:31:56.268Z"
-    },
-    {
-      "id": "chat-3",
-      "orderId": "ord-8801",
-      "senderId": "usr-rider1",
-      "senderName": "Usama (Rider)",
-      "senderRole": "rider",
-      "message": "I have picked up your order and entering Hostel 1 gate now!",
-      "timestamp": "2026-09-02T10:43:56.268Z"
-    },
-    {
-      "id": "chat-1788346366863",
-      "orderId": "ord-7729",
-      "senderId": "usr-student",
-      "senderName": "Ali Hassan",
-      "senderRole": "customer",
-      "message": "hello",
-      "timestamp": "2026-09-02T10:52:46.863Z"
-    },
-    {
-      "id": "chat-1788346378382",
-      "orderId": "ord-7729",
-      "senderId": "usr-rider1",
-      "senderName": "Usama Khan (QAU Rider)",
-      "senderRole": "rider",
-      "message": "hna g",
-      "timestamp": "2026-09-02T10:52:58.382Z"
-    }
-  ],
-  "notifications": [
-    {
-      "id": "notif-1788348302300-564",
-      "userId": "usr-student",
-      "title": "Order Delivered",
-      "message": "Order Delivered 🎉 Enjoy your food!",
-      "type": "success",
-      "read": false,
-      "timestamp": "2026-09-02T11:25:02.300Z"
-    },
-    {
-      "id": "notif-1788346346370-326",
-      "userId": "usr-student",
-      "title": "Order On the Way",
-      "message": "Rider is on the way to Quaid-i-Azam Hall (Hostel 1)!",
-      "type": "info",
-      "read": false,
-      "timestamp": "2026-09-02T10:52:26.370Z"
-    },
-    {
-      "id": "notif-1788346344329-148",
-      "userId": "usr-student",
-      "title": "Order Picked Up",
-      "message": "Rider picked up food from hut. Heading to your hostel!",
-      "type": "info",
-      "read": false,
-      "timestamp": "2026-09-02T10:52:24.329Z"
-    },
-    {
-      "id": "notif-1788346337732-280",
-      "userId": "usr-hut1",
-      "title": "Rider Accepted Order",
-      "message": "Rider Usama Khan (QAU Rider) accepted #ord-7729 for pickup.",
-      "type": "info",
-      "read": false,
-      "timestamp": "2026-09-02T10:52:17.732Z"
-    },
-    {
-      "id": "notif-1788346337732-172",
-      "userId": "usr-student",
-      "title": "Rider Assigned 🛵",
-      "message": "Usama Khan (QAU Rider) will deliver your food!",
-      "type": "info",
-      "read": false,
-      "timestamp": "2026-09-02T10:52:17.732Z"
-    },
-    {
-      "id": "notif-1788346146195-237",
-      "userId": "usr-student",
-      "title": "Order Delivered",
-      "message": "Order Delivered 🎉 Enjoy your food!",
-      "type": "success",
-      "read": false,
-      "timestamp": "2026-09-02T10:49:06.195Z"
-    },
-    {
-      "id": "notif-1788346136118-400",
-      "userId": "usr-student",
-      "title": "Order Accepted by Hut",
-      "message": "New Cafe accepted your order #ord-7729!",
-      "type": "info",
-      "read": false,
-      "timestamp": "2026-09-02T10:48:56.118Z"
-    },
-    {
-      "id": "notif-1788346118746-909",
-      "userId": "usr-hut1",
-      "title": "New Order Received! 🍕",
-      "message": "Order #ord-7729 for Rs. 370 placed by Ali Hassan.",
-      "type": "success",
-      "read": false,
-      "timestamp": "2026-09-02T10:48:38.746Z"
-    },
-    {
-      "id": "notif-1",
-      "userId": "usr-student",
-      "title": "Order Status Update",
-      "message": "Your order #ord-8801 is now On the Way with Rider Usama Khan!",
-      "type": "info",
-      "read": false,
-      "timestamp": "2026-09-02T10:43:56.268Z"
-    }
-  ]
+  "chats": [],
+  "notifications": []
 }
