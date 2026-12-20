@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
 import { Send, MessageSquare, X, User } from 'lucide-react';
+import { API_BASE } from '../config';
 
 export default function ChatModal({ order, isOpen, onClose }) {
   const { user, token } = useAuth();
@@ -38,7 +39,7 @@ export default function ChatModal({ order, isOpen, onClose }) {
   const fetchChatHistory = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/orders/${order.id}/chat`, {
+      const res = await fetch(`${API_BASE}/api/orders/${order.id}/chat`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -60,7 +61,7 @@ export default function ChatModal({ order, isOpen, onClose }) {
     setNewMessage('');
 
     try {
-      const res = await fetch(`/api/orders/${order.id}/chat`, {
+      const res = await fetch(`${API_BASE}/api/orders/${order.id}/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

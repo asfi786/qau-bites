@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { X, User, Bike, ShieldCheck, AlertCircle } from 'lucide-react';
+import { API_BASE } from '../config';
 
 export default function AuthModal({ isOpen, onClose }) {
   const { login, loginWithGoogle, register, loading, authError } = useAuth();
@@ -21,7 +22,7 @@ export default function AuthModal({ isOpen, onClose }) {
   });
 
   useEffect(() => {
-    fetch('/api/auth/hostels')
+    fetch(`${API_BASE}/api/auth/hostels`)
       .then(res => res.json())
       .then(data => {
         setHostels(data);

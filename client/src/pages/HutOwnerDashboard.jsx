@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
 import ChatModal from '../components/ChatModal';
 import { Store, Power, Plus, Edit2, Trash2, CheckCircle, Clock, MessageSquare, AlertCircle } from 'lucide-react';
+import { API_BASE } from '../config';
 
 export default function HutOwnerDashboard() {
   const { user, token } = useAuth();
@@ -47,7 +48,7 @@ export default function HutOwnerDashboard() {
 
   const fetchHutDetails = async () => {
     try {
-      const res = await fetch(`/api/huts/${user.hutId}`);
+      const res = await fetch(`${API_BASE}/api/huts/${user.hutId}`);
       if (res.ok) {
         const data = await res.json();
         setHut(data);
@@ -60,7 +61,7 @@ export default function HutOwnerDashboard() {
 
   const fetchHutOrders = async () => {
     try {
-      const res = await fetch(`/api/orders/hut/${user.hutId}`, {
+      const res = await fetch(`${API_BASE}/api/orders/hut/${user.hutId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -74,7 +75,7 @@ export default function HutOwnerDashboard() {
 
   const toggleHutOpen = async () => {
     try {
-      const res = await fetch(`/api/huts/${user.hutId}/toggle-open`, {
+      const res = await fetch(`${API_BASE}/api/huts/${user.hutId}/toggle-open`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -90,7 +91,7 @@ export default function HutOwnerDashboard() {
 
   const updateOrderStatus = async (orderId, status) => {
     try {
-      const res = await fetch(`/api/orders/${orderId}/status`, {
+      const res = await fetch(`${API_BASE}/api/orders/${orderId}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -110,7 +111,7 @@ export default function HutOwnerDashboard() {
   const handleAddItem = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`/api/huts/${user.hutId}/menu`, {
+      const res = await fetch(`${API_BASE}/api/huts/${user.hutId}/menu`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -137,7 +138,7 @@ export default function HutOwnerDashboard() {
 
   const toggleItemStock = async (itemId) => {
     try {
-      const res = await fetch(`/api/huts/${user.hutId}/menu/${itemId}/toggle-stock`, {
+      const res = await fetch(`${API_BASE}/api/huts/${user.hutId}/menu/${itemId}/toggle-stock`, {
         method: 'PATCH',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -152,7 +153,7 @@ export default function HutOwnerDashboard() {
   const deleteItem = async (itemId) => {
     if (!window.confirm('Delete this menu item?')) return;
     try {
-      const res = await fetch(`/api/huts/${user.hutId}/menu/${itemId}`, {
+      const res = await fetch(`${API_BASE}/api/huts/${user.hutId}/menu/${itemId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

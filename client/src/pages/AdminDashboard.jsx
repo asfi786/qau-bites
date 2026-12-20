@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
 import { ShieldAlert, Users, Store, Bike, DollarSign, CheckCircle2, XCircle, ShoppingBag, Clock, Plus, Edit2, Trash2, Power, Upload, Image as ImageIcon } from 'lucide-react';
+import { API_BASE } from '../config';
 
 async function safeFetchJson(url, options = {}) {
   const res = await fetch(url, options);
@@ -83,7 +84,7 @@ export default function AdminDashboard() {
 
   const fetchStats = async () => {
     try {
-      const { ok, data } = await safeFetchJson('/api/admin/stats', {
+      const { ok, data } = await safeFetchJson(`${API_BASE}/api/admin/stats`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (ok) setStats(data);
@@ -94,7 +95,7 @@ export default function AdminDashboard() {
 
   const fetchPendingApprovals = async () => {
     try {
-      const { ok, data } = await safeFetchJson('/api/admin/pending-approvals', {
+      const { ok, data } = await safeFetchJson(`${API_BASE}/api/admin/pending-approvals`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (ok) setPendingUsers(data);
@@ -105,7 +106,7 @@ export default function AdminDashboard() {
 
   const fetchAllUsers = async () => {
     try {
-      const { ok, data } = await safeFetchJson('/api/admin/all-users', {
+      const { ok, data } = await safeFetchJson(`${API_BASE}/api/admin/all-users`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (ok) setAllUsers(data);
@@ -116,7 +117,7 @@ export default function AdminDashboard() {
 
   const fetchAllOrders = async () => {
     try {
-      const { ok, data } = await safeFetchJson('/api/admin/all-orders', {
+      const { ok, data } = await safeFetchJson(`${API_BASE}/api/admin/all-orders`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (ok) setAllOrders(data);
@@ -127,7 +128,7 @@ export default function AdminDashboard() {
 
   const fetchHuts = async () => {
     try {
-      const { ok, data } = await safeFetchJson('/api/huts');
+      const { ok, data } = await safeFetchJson(`${API_BASE}/api/huts`);
       if (ok && Array.isArray(data)) {
         setHuts(data);
         if (data.length > 0 && !selectedHutForMenu) {
@@ -143,7 +144,7 @@ export default function AdminDashboard() {
 
   const fetchHutDetails = async (hutId) => {
     try {
-      const { ok, data } = await safeFetchJson(`/api/huts/${hutId}`);
+      const { ok, data } = await safeFetchJson(`${API_BASE}/api/huts/${hutId}`);
       if (ok) {
         setSelectedHutForMenu(data);
       }
@@ -177,7 +178,7 @@ export default function AdminDashboard() {
 
   const approveUser = async (userId) => {
     try {
-      const { ok } = await safeFetchJson(`/api/admin/approve-user/${userId}`, {
+      const { ok } = await safeFetchJson(`${API_BASE}/api/admin/approve-user/${userId}`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -195,7 +196,7 @@ export default function AdminDashboard() {
   const rejectUser = async (userId) => {
     if (!window.confirm('Reject and delete this registration?')) return;
     try {
-      const { ok } = await safeFetchJson(`/api/admin/reject-user/${userId}`, {
+      const { ok } = await safeFetchJson(`${API_BASE}/api/admin/reject-user/${userId}`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -213,7 +214,7 @@ export default function AdminDashboard() {
   // HUT MANAGEMENT METHODS
   const toggleHutOpen = async (hutId) => {
     try {
-      const { ok } = await safeFetchJson(`/api/huts/${hutId}/toggle-open`, {
+      const { ok } = await safeFetchJson(`${API_BASE}/api/huts/${hutId}/toggle-open`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -231,7 +232,7 @@ export default function AdminDashboard() {
   const handleSaveHut = async (e) => {
     e.preventDefault();
     try {
-      const url = editingHut ? `/api/huts/${editingHut.id}` : '/api/huts';
+      const url = editingHut ? `${API_BASE}/api/huts/${editingHut.id}` : `${API_BASE}/api/huts`;
       const method = editingHut ? 'PUT' : 'POST';
 
       const { ok, status, data } = await safeFetchJson(url, {
@@ -267,7 +268,7 @@ export default function AdminDashboard() {
   const deleteHut = async (hutId, hutName) => {
     if (!window.confirm(`Are you sure you want to delete "${hutName}" and all of its menu items?`)) return;
     try {
-      const { ok, status, data } = await safeFetchJson(`/api/huts/${hutId}`, {
+      const { ok, status, data } = await safeFetchJson(`${API_BASE}/api/huts/${hutId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -293,8 +294,8 @@ export default function AdminDashboard() {
 
     try {
       const url = editingItem
-        ? `/api/huts/${selectedHutForMenu.id}/menu/${editingItem.id}`
-        : `/api/huts/${selectedHutForMenu.id}/menu`;
+        ? `${API_BASE}/api/huts/${selectedHutForMenu.id}/menu/${editingItem.id}`
+        : `${API_BASE}/api/huts/${selectedHutForMenu.id}/menu`;
       const method = editingItem ? 'PUT' : 'POST';
 
       const { ok, status, data } = await safeFetchJson(url, {
@@ -329,7 +330,7 @@ export default function AdminDashboard() {
   const toggleItemStock = async (itemId) => {
     if (!selectedHutForMenu) return;
     try {
-      const { ok } = await safeFetchJson(`/api/huts/${selectedHutForMenu.id}/menu/${itemId}/toggle-stock`, {
+      const { ok } = await safeFetchJson(`${API_BASE}/api/huts/${selectedHutForMenu.id}/menu/${itemId}/toggle-stock`, {
         method: 'PATCH',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -345,7 +346,7 @@ export default function AdminDashboard() {
     if (!selectedHutForMenu) return;
     if (!window.confirm('Delete this menu item?')) return;
     try {
-      const { ok } = await safeFetchJson(`/api/huts/${selectedHutForMenu.id}/menu/${itemId}`, {
+      const { ok } = await safeFetchJson(`${API_BASE}/api/huts/${selectedHutForMenu.id}/menu/${itemId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

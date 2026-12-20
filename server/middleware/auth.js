@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'qau_bites_super_secret_jwt_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'qau-bites-local-dev-secret-change-in-production';
 
 function authenticateToken(req, res, next) {
   const authHeader = req.headers['authorization'];

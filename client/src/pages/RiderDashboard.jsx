@@ -4,6 +4,7 @@ import { useSocket } from '../context/SocketContext';
 import LiveTracker from '../components/LiveTracker';
 import ChatModal from '../components/ChatModal';
 import { Bike, Power, MapPin, CheckCircle, PackageCheck, DollarSign, MessageSquare, Clock } from 'lucide-react';
+import { API_BASE } from '../config';
 
 export default function RiderDashboard() {
   const { user, token } = useAuth();
@@ -38,7 +39,7 @@ export default function RiderDashboard() {
 
   const fetchAvailablePool = async () => {
     try {
-      const res = await fetch('/api/orders/available-pool', {
+      const res = await fetch(`${API_BASE}/api/orders/available-pool`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -52,7 +53,7 @@ export default function RiderDashboard() {
 
   const fetchRiderOrders = async () => {
     try {
-      const res = await fetch('/api/orders/rider', {
+      const res = await fetch(`${API_BASE}/api/orders/rider`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -68,7 +69,7 @@ export default function RiderDashboard() {
 
   const claimOrder = async (orderId) => {
     try {
-      const res = await fetch(`/api/orders/${orderId}/claim`, {
+      const res = await fetch(`${API_BASE}/api/orders/${orderId}/claim`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -88,7 +89,7 @@ export default function RiderDashboard() {
 
   const updateDeliveryStatus = async (orderId, status) => {
     try {
-      const res = await fetch(`/api/orders/${orderId}/status`, {
+      const res = await fetch(`${API_BASE}/api/orders/${orderId}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import { useAuth } from './AuthContext';
+import { API_BASE } from '../config';
 
 const SocketContext = createContext();
 
@@ -13,7 +14,7 @@ export function SocketProvider({ children }) {
 
   useEffect(() => {
     // Connect to Socket.io backend
-    const newSocket = io(window.location.origin, {
+    const newSocket = io(API_BASE || window.location.origin, {
       reconnectionAttempts: 5,
       timeout: 10000
     });

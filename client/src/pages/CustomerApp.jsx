@@ -7,6 +7,7 @@ import {
   Search, Utensils, Star, Clock, MapPin, ShoppingBag, Plus, Minus,
   Trash2, Send, MessageSquare, ChevronRight, Check, AlertCircle, Home, ListOrdered, User, Store, Zap
 } from 'lucide-react';
+import { API_BASE } from '../config';
 
 export default function CustomerApp({ isCartOpen, setIsCartOpen, cart, setCart }) {
   const { user, token } = useAuth();
@@ -69,7 +70,7 @@ export default function CustomerApp({ isCartOpen, setIsCartOpen, cart, setCart }
   const fetchHuts = async () => {
     setLoading(true);
     try {
-      let url = `/api/huts?search=${encodeURIComponent(searchQuery)}`;
+      let url = `${API_BASE}/api/huts?search=${encodeURIComponent(searchQuery)}`;
       if (selectedCategory !== 'All') {
         url += `&category=${encodeURIComponent(selectedCategory)}`;
       }
@@ -85,7 +86,7 @@ export default function CustomerApp({ isCartOpen, setIsCartOpen, cart, setCart }
 
   const fetchHostels = async () => {
     try {
-      const res = await fetch('/api/auth/hostels');
+      const res = await fetch(`${API_BASE}/api/auth/hostels`);
       const data = await res.json();
       setHostels(data);
       if (data.length > 0 && !checkoutHostel) {
@@ -98,7 +99,7 @@ export default function CustomerApp({ isCartOpen, setIsCartOpen, cart, setCart }
 
   const fetchCustomerOrders = async () => {
     try {
-      const res = await fetch('/api/orders/customer', {
+      const res = await fetch(`${API_BASE}/api/orders/customer`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -118,7 +119,7 @@ export default function CustomerApp({ isCartOpen, setIsCartOpen, cart, setCart }
 
   const openHutDetails = async (hut) => {
     try {
-      const res = await fetch(`/api/huts/${hut.id}`);
+      const res = await fetch(`${API_BASE}/api/huts/${hut.id}`);
       const data = await res.json();
       setSelectedHut(data);
     } catch (err) {
@@ -171,7 +172,7 @@ export default function CustomerApp({ isCartOpen, setIsCartOpen, cart, setCart }
         paymentMethod: 'Cash on Delivery'
       };
 
-      const res = await fetch('/api/orders', {
+      const res = await fetch(`${API_BASE}/api/orders`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
